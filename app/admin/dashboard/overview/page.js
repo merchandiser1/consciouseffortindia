@@ -1,9 +1,17 @@
+import Link from "next/link";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import { requireAdmin } from "@/app/lib/admin/adminAuth";
 import { connectDB } from "@/app/lib/connection/db";
 import { setStatus } from "@/app/lib/admin/actions";
 import Application from "@/app/models/Application";
 import admin from "../admin.module.css";
 import styles from "./overview.module.css";
+
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const sans = Jost({ subsets: ["latin"], weight: ["400", "500", "600"] });
+
+// ⚠️ Apne overview page ka sahi URL yahan daalo
+const BASE = "/admin/dashboard/overview";
 
 const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const fmtDate = (d) =>
@@ -24,6 +32,7 @@ const PAY = {
 };
 
 const catOpen = (url) => `/api/admin/catalogue?url=${encodeURIComponent(url)}`;
+const catDownload = (url) => `${catOpen(url)}&download=1`;
 
 const ICONS = {
   file: <><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V3.5z" /><path d="M14 3.5V8h4M10 12h5M10 16h5" /></>,
@@ -34,8 +43,42 @@ const ICONS = {
   rupee: <path d="M7 4h11M7 9h11M7 4c6 0 8 2 8 5s-2 5-8 5l7 6" />,
 };
 
-export default async function OverviewPage() {
+/* ---------- small icons for popup ---------- */
+const Ic = ({ children, size = 16, sw = 1.8 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+const ICheck = () => (<Ic sw={2.4}><polyline points="5 12 10 17 19 7" /></Ic>);
+const IX = ({ size }) => (<Ic size={size} sw={2.2}><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></Ic>);
+const IDown = () => (<Ic><path d="M12 3v12" /><polyline points="7 11 12 16 17 11" /><path d="M4 20h16" /></Ic>);
+const IFile = () => (<Ic><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></Ic>);
+const IUndo = () => (<Ic><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></Ic>);
+const IPin = () => (<Ic size={15}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></Ic>);
+
+const Row = ({ k, children }) => (
+  <div>
+    <dt>{k}</dt>
+    <dd>{children}</dd>
+  </div>
+);
+
+function StatusForm({ id, status, className, children }) {
+  return (
+    <form action={setStatus}>
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="status" value={status} />
+      <button type="submit" className={className}>{children}</button>
+    </form>
+  );
+}
+
+export default async function OverviewPage({ searchParams }) {
   await requireAdmin();
+  const sp = await searchParams;
+  const viewId = sp?.view ? String(sp.view) : "";
+
   await connectDB();
 
   const [total, pending, approved, rejected, payPending, payDone, paidAgg, docs] =
@@ -90,8 +133,10 @@ export default async function OverviewPage() {
       : null,
   }));
 
+  const open = viewId ? recent.find((a) => a.id === viewId) : null;
+
   return (
-    <>
+    <div className={sans.className}>
       <header className={admin.pageHead}>
         <h1 className={admin.pageTitle}>Overview</h1>
         <p className={admin.pageSub}>A quick look at applications and revenue.</p>
@@ -135,48 +180,9 @@ export default async function OverviewPage() {
                 </div>
 
                 <div className={admin.actions}>
-                  <details className={admin.view}>
-                    <summary className={admin.btnGhost}>View</summary>
-                    <div className={admin.details}>
-                      <dl className={admin.dl}>
-                        {a.createdAt && (<><dt>Submitted</dt><dd>{fmtDate(a.createdAt)}</dd></>)}
-                        {a.name && (<><dt>Name</dt><dd>{a.name}</dd></>)}
-                        {a.email && (<><dt>Email</dt><dd>{a.email}</dd></>)}
-                        {a.phone && (<><dt>Phone</dt><dd>{a.phone}</dd></>)}
-                        {a.website && (<><dt>Website</dt><dd>{a.website}</dd></>)}
-                        {a.location && (<><dt>Booth</dt><dd>{a.location}</dd></>)}
-                        {a.payment?.status === "paid" && (
-                          <>
-                            <dt>Paid</dt>
-                            <dd>
-                              {inr(a.payment.amount)}
-                              {a.payment.method ? ` · ${a.payment.method.toUpperCase()}` : ""}
-                            </dd>
-                            <dt>Txn ID</dt>
-                            <dd>{a.payment.txnId || "—"}</dd>
-                            <dt>Paid on</dt>
-                            <dd>{fmtDate(a.payment.paidAt)}</dd>
-                          </>
-                        )}
-                      </dl>
-                      {a.message && <p className={admin.msg}>{a.message}</p>}
-                      {a.imageUrls.length > 0 && (
-                        <div className={admin.thumbs}>
-                          {a.imageUrls.map((url) => (
-                            <a key={url} href={url} target="_blank" rel="noopener noreferrer" className={admin.thumb}>
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={url} alt="" loading="lazy" />
-                            </a>
-                          ))}
-                        </div>
-                      )}
-                      {a.catalogueUrl && (
-                        <a href={catOpen(a.catalogueUrl)} target="_blank" rel="noopener noreferrer" className={admin.textLink}>
-                          View catalogue (PDF)
-                        </a>
-                      )}
-                    </div>
-                  </details>
+                  <Link href={`${BASE}?view=${a.id}`} scroll={false} className={admin.btnGhost}>
+                    View
+                  </Link>
 
                   {a.status !== "approved" && (
                     <form action={setStatus}>
@@ -198,6 +204,118 @@ export default async function OverviewPage() {
           })}
         </ul>
       )}
-    </>
+
+      {/* ---------- VIEW MODAL ---------- */}
+      {open && (() => {
+        const a = open;
+        const isPaid = a.payment?.status === "paid";
+        const payLabel = !a.payment?.status
+          ? "—"
+          : (PAY[a.payment.status] || {}).label || "—";
+        const wa = a.phone.replace(/\D/g, "");
+        const web = a.website
+          ? /^https?:\/\//i.test(a.website) ? a.website : `https://${a.website}`
+          : "";
+        return (
+          <div className={styles.modalBg}>
+            <Link href={BASE} scroll={false} className={styles.backdrop} aria-label="Close" />
+            <div className={styles.modal} role="dialog" aria-modal="true">
+              <Link href={BASE} scroll={false} className={styles.close} aria-label="Close">
+                <IX size={16} />
+              </Link>
+
+              <p className={styles.mEvent}><IPin /> {a.eventTitle}</p>
+              <h2 className={`${styles.modalTitle} ${serif.className}`}>{a.brand}</h2>
+              <span className={`${styles.badge} ${styles["b_" + a.status]}`}>{a.status}</span>
+
+              <div className={styles.contactRow}>
+                {a.email && <a href={`mailto:${a.email}`} className={styles.mGhost}>Email</a>}
+                {a.phone && <a href={`tel:${a.phone}`} className={styles.mGhost}>Call</a>}
+                {wa && (
+                  <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={styles.mGhost}>
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+
+              <dl className={styles.modalGrid}>
+                <Row k="Full Name">{a.name || "—"}</Row>
+                <Row k="Email">{a.email || "—"}</Row>
+                <Row k="Phone">{a.phone || "—"}</Row>
+                <Row k="Website / Instagram">
+                  {a.website ? (
+                    <a href={web} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                      {a.website}
+                    </a>
+                  ) : "—"}
+                </Row>
+                <Row k="Applied On">{fmtDate(a.createdAt)}</Row>
+                <Row k="Booth">{a.location || "—"}</Row>
+                <Row k="Payment">{payLabel}</Row>
+                {isPaid && (
+                  <>
+                    <Row k="Amount">
+                      {inr(a.payment.amount)}
+                      {a.payment.method ? ` · ${a.payment.method.toUpperCase()}` : ""}
+                    </Row>
+                    <Row k="Txn ID">{a.payment.txnId || "—"}</Row>
+                    <Row k="Paid On">{fmtDate(a.payment.paidAt)}</Row>
+                  </>
+                )}
+              </dl>
+
+              <h4 className={styles.sec}>Message</h4>
+              <p className={styles.msg}>{a.message || "No message."}</p>
+
+              <h4 className={styles.sec}>Catalogue</h4>
+              {a.catalogueUrl ? (
+                <div className={styles.mActions}>
+                  <a href={catOpen(a.catalogueUrl)} target="_blank" rel="noopener noreferrer" className={styles.mGhost}>
+                    <IFile /> Open catalogue
+                  </a>
+                  <a href={catDownload(a.catalogueUrl)} className={styles.mGhost}>
+                    <IDown /> Download
+                  </a>
+                </div>
+              ) : (
+                <p className={styles.note}>No catalogue uploaded.</p>
+              )}
+
+              <h4 className={styles.sec}>Images ({a.imageUrls.length})</h4>
+              {a.imageUrls.length > 0 ? (
+                <div className={styles.gallery}>
+                  {a.imageUrls.map((url) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt="Uploaded" loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p className={styles.note}>No images uploaded.</p>
+              )}
+
+              <div className={styles.modalActions}>
+                {a.status !== "approved" && (
+                  <StatusForm id={a.id} status="approved" className={styles.mOk}>
+                    <ICheck /> Approve
+                  </StatusForm>
+                )}
+                {a.status !== "rejected" && !isPaid && (
+                  <StatusForm id={a.id} status="rejected" className={styles.mBad}>
+                    <IX /> Reject
+                  </StatusForm>
+                )}
+                {a.status !== "pending" && !isPaid && (
+                  <StatusForm id={a.id} status="pending" className={styles.mGhost}>
+                    <IUndo /> Reset to Pending
+                  </StatusForm>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+    </div>
   );
 }
