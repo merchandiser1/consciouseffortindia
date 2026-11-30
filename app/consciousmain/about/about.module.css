@@ -57,9 +57,9 @@
 }
 
 /* =============== SECTION 1: HERO =============== */
-/* top padding keeps the content clear of the fixed navbar */
+/* top padding keeps the content clear of the fixed navbar (navbar ~160px) */
 .hero {
-  padding: 120px 24px 80px;
+  padding: 200px 24px 80px;
 }
 
 /* stretch: the image becomes exactly as tall as the text block */
@@ -190,7 +190,7 @@
 
 @media (max-width: 860px) {
   .hero {
-    padding: 100px 20px 56px;
+    padding: 180px 20px 56px;
   }
   .heroInner {
     grid-template-columns: 1fr;

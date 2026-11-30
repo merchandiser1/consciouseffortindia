@@ -54,7 +54,7 @@ const pastEvents = [
     month: "July, 2026",
     venue: "The Lodhi, Delhi",
     tags: "Fashion, Fine Jewellery, Accessories, Gifting & Home",
-    img: "/previous3.jpeg",
+    img: "/previous6.jpeg",
   },
   {
     year: "2026",

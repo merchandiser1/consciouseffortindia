@@ -87,7 +87,7 @@ export default function AdminLogin() {
   return (
     <main className={styles.page}>
       <div className={styles.card}>
-        <p className={styles.brand}>#CONSCIOUSEFFORT</p>
+        <p className={styles.brand}>#CONSCIOUSEFFORT INDIA</p>
         <h1 className={styles.title}>Admin Login</h1>
 
         {step === "email" ? (
