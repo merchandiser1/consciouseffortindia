@@ -9,8 +9,8 @@ import styles from "./admin.module.css";
 const jost = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-ui", display: "swap" });
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-serif", display: "swap" });
 
-const BRAND = "#ConsciousEffort India";
-const LOGO_SRC = "/logo.png"; // file: public/logo.png
+const BRAND = "Saahra";
+const LOGO_SRC = "/saahralogoblack.png"; // file: public/saahralogo.png
 const BASE = "/admin/dashboard";
 
 const Svg = ({ children, size = 20 }) => (

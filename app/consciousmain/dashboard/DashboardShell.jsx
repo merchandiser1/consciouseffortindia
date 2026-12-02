@@ -20,8 +20,8 @@ const serif = Cormorant_Garamond({
   display: "swap",
 });
 
-const BRAND = "#ConsciousEffort India";
-const LOGO_SRC = "/logo.png"; // file: public/logo.png
+const BRAND = "Saahra";
+const LOGO_SRC = "/saahralogoblack.png"; // file: public/saahralogo.png
 const BASE = "/consciousmain/dashboard";
 const LOGIN_HREF = "/consciousmain/login";
 

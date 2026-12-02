@@ -252,23 +252,24 @@
 
 /* =========================================================
    AUDIENCE  (Exhibitor / Shopper - sponsors ke theek neeche)
+   CARDS CHHOTE KIYE: container 900px, image 16/9, kam padding, chhote fonts
    ========================================================= */
 .audience {
   width: 100%;
-  padding: 80px 32px 90px;
+  padding: 64px 32px 70px; /* pehle 80px 32px 90px */
   background: #fff;
   border-top: 1px solid #eee;
   overflow: hidden;
 }
 
 .audContainer {
-  max-width: 1180px;
+  max-width: 900px; /* pehle 1180px => cards chhote */
   margin: 0 auto;
 }
 
 .audHead {
   text-align: center;
-  margin-bottom: 44px;
+  margin-bottom: 36px; /* pehle 44px */
 }
 
 .audHead .eyebrow {
@@ -308,7 +309,7 @@
 .audGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px;
+  gap: 28px; /* pehle 44px */
 }
 
 /* card: cream + gold theme (Previous Events cards jaisa), image upar, content neeche */
@@ -335,7 +336,7 @@
 
 .audMedia {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 9; /* pehle 16 / 11 => image ki height kam */
   overflow: hidden;
   background: var(--cream-2);
 }
@@ -355,15 +356,15 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  padding: 24px clamp(20px, 2.4vw, 30px) 28px;
+  padding: 18px clamp(16px, 2vw, 22px) 22px; /* pehle 24px 30px 28px */
 }
 
 /* year pill jaisa label */
 .audLabel {
   display: inline-block;
-  padding: 5px 14px;
-  margin-bottom: 14px;
-  font-size: 13px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
   font-weight: 600;
   line-height: normal;
   color: #3a2a10;
@@ -374,22 +375,25 @@
 .audName {
   font-family: "Times New Roman", Times, serif;
   font-weight: 400;
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem); /* pehle 1.4rem-1.8rem */
   line-height: 1.12;
   color: #111;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .audText {
-  margin: 0 0 22px;
-  font-size: clamp(0.92rem, 1.2vw, 1rem);
-  line-height: 1.65;
+  margin: 0 0 16px;
+  font-size: clamp(0.86rem, 1.1vw, 0.93rem); /* pehle 0.92rem-1rem */
+  line-height: 1.6;
   color: #444;
 }
 
-/* button hamesha card ke neeche (same .btn theme) */
+/* button hamesha card ke neeche (same .btn theme), thoda chhota */
 .audBtn {
   margin-top: auto;
+  padding: 12px 22px;
+  font-size: 13.5px;
+  gap: 10px;
 }
 
 /* =========================================================
@@ -1094,11 +1098,11 @@
 
   /* audience (tablet) */
   .audience {
-    padding: 56px 20px 60px;
+    padding: 48px 20px 52px; /* pehle 56px 20px 60px */
   }
 
   .audHead {
-    margin-bottom: 30px;
+    margin-bottom: 28px;
   }
 
   .audGrid {
@@ -1153,8 +1157,8 @@
 @media (max-width: 640px) {
   .audGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-    max-width: 460px;
+    gap: 20px;
+    max-width: 380px; /* pehle 460px */
     margin: 0 auto;
   }
 
@@ -1285,7 +1289,7 @@
   }
 
   .audBody {
-    padding: 20px 18px 24px;
+    padding: 16px 16px 20px; /* pehle 20px 18px 24px */
   }
 
   .audBtn {
