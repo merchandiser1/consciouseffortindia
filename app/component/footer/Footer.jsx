@@ -12,6 +12,12 @@ const EMAIL = "info@saahra.com";
 const PHONE_DISPLAY = "(+91) 9871110063";
 const PHONE_LINK = "tel:+919871110063";
 
+// Logo (nav jaisa hi)
+const LOGO_SRC = "/saahralogo.png"; // file: public/saahralogo.png
+const LOGO_ALT = "#ConsciousEffort India";
+const LOGO_URL =
+  "https://www.saahra.com/pages/conscious-effort-design-show-and-conclave";
+
 const InstaIcon = () => (
   <svg
     viewBox="0 0 24 24"
@@ -47,12 +53,16 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+// Links nav ke saath same routes par (agar nav mein route badle to yahan bhi badlo)
 const links = [
   { label: "Home", href: "/" },
-  { label: "Upcoming Events", href: "/#upcoming" },
-  { label: "Previous Events", href: "/#previous" },
-  { label: "About", href: "/consciousmain/about" },
+  { label: "Who Are We?", href: "/consciousmain/about" },
   { label: "Apply for the Event", href: "/consciousmain/upcoming" },
+  { label: "Upcoming Events", href: "/consciousmain/upcomingpage" },
+  { label: "Previous Events", href: "/consciousmain/previouspage" },
+  { label: "Shopper’s Corner", href: "/consciousmain/shoppers" },
+  { label: "Sponsorships", href: "/consciousmain/sponsorships" },
+  { label: "Press", href: "/consciousmain/press" },
 ];
 
 export default function Footer() {
@@ -61,7 +71,9 @@ export default function Footer() {
       <div className={styles.container}>
         {/* Brand */}
         <div className={styles.brand}>
-          <h3 className={styles.logo}>#ConsciousEffort India</h3>
+          <a href={LOGO_URL} className={styles.logoLink} aria-label={LOGO_ALT}>
+            <img src={LOGO_SRC} alt={LOGO_ALT} className={styles.logoImg} />
+          </a>
           <p className={styles.tagline}>
             India’s leading sustainable fashion &amp; lifestyle event. Educating,
             engaging and empowering a community that champions conscious

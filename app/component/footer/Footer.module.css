@@ -19,13 +19,26 @@
 }
 
 /* ---------- brand ---------- */
-.logo {
-  margin: 0 0 16px;
-  font-family: "Times New Roman", Times, serif;
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.2;
-  color: #fff;
+
+/* logo: nav jaisa (box + overflow hidden => extra khali hissa kat jata hai) */
+.logoLink {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 84px;
+  margin: 0 0 14px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.logoImg {
+  display: block;
+  height: 190px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .tagline {
@@ -167,7 +180,8 @@
 }
 
 .iconBtn:focus-visible,
-.link:focus-visible {
+.link:focus-visible,
+.logoLink:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
 }
@@ -210,6 +224,14 @@
 
   .brand {
     display: block;
+  }
+
+  .logoLink {
+    height: 70px;
+  }
+
+  .logoImg {
+    height: 158px;
   }
 
   .tagline {

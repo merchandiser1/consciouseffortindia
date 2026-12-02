@@ -23,6 +23,12 @@ const ABOUT_VIDEO = "/about.mp4"; // file: public/about.mp4
 /* ---------- PREVIOUS EVENTS PAGE (View More button) ---------- */
 const PREVIOUS_HREF = "/consciousmain/previouspage";
 
+/* ---------- EXHIBITOR / SHOPPER (links + images, yahan se badal sakte ho) ---------- */
+const EXHIBITOR_HREF = "/consciousmain/upcoming"; // exhibitors apply karenge
+const SHOPPER_HREF = "#enquiry"; // shoppers ke liye (chahe to Shopper's Corner ka link daal do)
+const EXHIBITOR_IMG = "/previous4.jpeg"; // apni image public/ me rakh ke naam yahan badal do
+const SHOPPER_IMG = "/previous5.jpeg"; // apni image public/ me rakh ke naam yahan badal do
+
 const ArrowIcon = () => (
   <svg
     className={styles.arrow}
@@ -123,6 +129,30 @@ const seenIn = [
   { name: "NDTV", src: "/seen/ndtv.png" },
 ];
 
+/* ---------- Exhibitor / Shopper cards ---------- */
+const audiences = [
+  {
+    key: "exhibitor",
+    label: "01 / Exhibitors",
+    name: "Showcase Your Craft",
+    text: "Bring your designs to life, connect with a discerning audience and showcase your brand at our upcoming exhibitions.",
+    cta: "Apply to Exhibit",
+    href: EXHIBITOR_HREF,
+    img: EXHIBITOR_IMG,
+    alt: "Designer collection on display at a #ConsciousEffort India exhibition",
+  },
+  {
+    key: "shopper",
+    label: "02 / Shoppers",
+    name: "Discover Something Special",
+    text: "Explore distinctive collections, meet talented designers and discover fashion worth experiencing.",
+    cta: "Explore Shopper's Corner",
+    href: SHOPPER_HREF,
+    img: SHOPPER_IMG,
+    alt: "Shopper exploring designer collections at a #ConsciousEffort India exhibition",
+  },
+];
+
 const CalendarIcon = () => (
   <svg {...iconProps}>
     <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
@@ -214,11 +244,11 @@ export default function Home() {
         />
       </section>
 
-      {/* ================= SPONSORS ================= */}
+      {/* ================= SPONSORS (compact) ================= */}
       <section id="sponsors" className={`${styles.sponsors} ${cabin.className}`}>
         <div className={styles.sponsorsContainer}>
           <div className={`${styles.sponsorsHead} ${styles.reveal}`}>
-            <p className={`${styles.eyebrow} ${poppins.className}`}>
+            <p className={`${styles.eyebrow} ${styles.eyebrowSm} ${poppins.className}`}>
               <span />
               Our Partners
               <span />
@@ -234,6 +264,80 @@ export default function Home() {
           <div className={styles.marqueeTrack}>
             <SponsorGroup />
             <SponsorGroup hidden />
+          </div>
+        </div>
+      </section>
+
+      {/* ================= EXHIBITOR / SHOPPER ================= */}
+      <section id="audience" className={`${styles.audience} ${cabin.className}`}>
+        <div className={styles.audContainer}>
+          <div className={`${styles.audHead} ${styles.reveal}`}>
+            <p className={`${styles.eyebrow} ${poppins.className}`}>
+              <span />
+              Be Part of the Experience
+              <span />
+            </p>
+
+            <h2 className={styles.audTitle}>
+              Join the ConsciousEffort <em>Experience</em>
+            </h2>
+
+            {/* <p className={styles.audAsk}>
+              How would you like to be a part of us?
+            </p> */}
+
+            <p className={styles.audSub}>
+              Whether you&apos;re a designer showcasing your creativity or a
+              shopper discovering something extraordinary, there&apos;s a place
+              for you here.
+            </p>
+          </div>
+
+          <div className={styles.audGrid}>
+            {audiences.map((a) => {
+              const btnClass = `${styles.btn} ${styles.audBtn} ${poppins.className}`;
+              const btnInner = (
+                <>
+                  <span className={styles.btnText}>{a.cta}</span>
+                  <ArrowIcon />
+                </>
+              );
+
+              return (
+                <article
+                  key={a.key}
+                  className={`${styles.audCard} ${styles.reveal}`}
+                >
+                  <div className={styles.audMedia}>
+                    <Image
+                      src={a.img}
+                      alt={a.alt}
+                      fill
+                      sizes="(max-width: 640px) 92vw, 420px"
+                      className={styles.audImg}
+                    />
+                  </div>
+
+                  <div className={styles.audBody}>
+                    <span className={`${styles.audLabel} ${poppins.className}`}>
+                      {a.label}
+                    </span>
+                    <h3 className={styles.audName}>{a.name}</h3>
+                    <p className={styles.audText}>{a.text}</p>
+
+                    {a.href.startsWith("/") ? (
+                      <Link href={a.href} className={btnClass}>
+                        {btnInner}
+                      </Link>
+                    ) : (
+                      <a href={a.href} className={btnClass}>
+                        {btnInner}
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

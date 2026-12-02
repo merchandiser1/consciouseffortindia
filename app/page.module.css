@@ -30,7 +30,7 @@
 }
 
 /* =========================================================
-   BUTTONS (Upcoming Events me use hota hai)
+   BUTTONS (Upcoming Events / Previous / Audience me use hota hai)
    ========================================================= */
 .btn {
   position: relative;
@@ -68,6 +68,11 @@
   transform: translateY(0);
 }
 
+.btn:focus-visible {
+  outline: 2px solid var(--gold, #b8935a);
+  outline-offset: 3px;
+}
+
 .arrow {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -78,11 +83,12 @@
 
 /* =========================================================
    SHARED: gold theme + eyebrow heading
-   (Upcoming / Previous / Sponsors / As Seen In / Enquiry)
+   (Sponsors / Audience / Upcoming / Previous / As Seen In / Enquiry)
    ========================================================= */
 .upcoming,
 .past,
 .sponsors,
+.audience,
 .seen,
 .enquiry {
   --cream: #fbf7f0;
@@ -97,6 +103,7 @@
 .upcoming,
 .past,
 .sponsors,
+.audience,
 .seen,
 .enquiry {
   scroll-margin-top: calc(var(--rm-nav-h, 162px) + 10px);
@@ -121,12 +128,23 @@
   background: var(--gold);
 }
 
+/* thoda chhota eyebrow (Sponsors section ke liye) */
+.eyebrowSm {
+  gap: 16px;
+  font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.34em;
+}
+
+.eyebrowSm span {
+  width: clamp(24px, 5vw, 80px);
+}
+
 /* =========================================================
-   SPONSORS  (logos left -> right marquee)
+   SPONSORS  (compact - logos left -> right marquee)
    ========================================================= */
 .sponsors {
   width: 100%;
-  padding: 70px 0 40px; /* bottom gap almost zero */
+  padding: 52px 0 30px;
   background: linear-gradient(#faf9f7, #fff 80%);
   border-top: 1px solid #eee;
   overflow: hidden;
@@ -140,18 +158,18 @@
 
 .sponsorsHead {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .sponsorsHead .eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .sponsorsTitle {
   font-family: "Times New Roman", Times, serif;
   font-weight: 400;
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  line-height: 1.12;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height: 1.15;
   color: #000;
   margin: 0;
 }
@@ -189,6 +207,11 @@
   will-change: transform;
 }
 
+/* sponsors ki marquee thodi tez (logos chhote hain) */
+.sponsors .marqueeTrack {
+  animation-duration: 34s;
+}
+
 .marquee:hover .marqueeTrack {
   animation-play-state: paused;
 }
@@ -199,15 +222,15 @@
   align-items: center;
 }
 
-/* LOGOS (desktop) */
+/* LOGOS (desktop, chhote size) */
 .logoItem {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(180px, 22vw, 300px);
-  height: clamp(80px, 9vw, 110px);
-  margin: 0 clamp(20px, 3.5vw, 56px);
+  width: clamp(140px, 16vw, 220px);
+  height: clamp(56px, 6.5vw, 84px);
+  margin: 0 clamp(18px, 3vw, 44px);
 }
 
 .logoItem img {
@@ -225,6 +248,148 @@
   to {
     transform: translateX(0);
   }
+}
+
+/* =========================================================
+   AUDIENCE  (Exhibitor / Shopper - sponsors ke theek neeche)
+   ========================================================= */
+.audience {
+  width: 100%;
+  padding: 80px 32px 90px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  overflow: hidden;
+}
+
+.audContainer {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.audHead {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.audHead .eyebrow {
+  margin-bottom: 16px;
+}
+
+.audTitle {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.8vw, 3.4rem);
+  line-height: 1.1;
+  color: #000;
+  margin: 0 0 14px;
+}
+
+.audTitle em {
+  font-style: italic;
+}
+
+.audAsk {
+  margin: 0 0 12px;
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.3;
+  color: var(--gold-dark);
+}
+
+.audSub {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+  color: #666;
+}
+
+.audGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+}
+
+/* card: cream + gold theme (Previous Events cards jaisa), image upar, content neeche */
+.audCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: linear-gradient(135deg, var(--cream), var(--cream-2));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(120, 90, 40, 0.06),
+    0 14px 30px rgba(120, 90, 40, 0.1);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.audCard:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 4px 10px rgba(120, 90, 40, 0.08),
+    0 22px 44px rgba(120, 90, 40, 0.16);
+}
+
+.audMedia {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--cream-2);
+}
+
+.audImg {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.9s ease;
+}
+
+.audCard:hover .audImg {
+  transform: scale(1.07);
+}
+
+.audBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px clamp(20px, 2.4vw, 30px) 28px;
+}
+
+/* year pill jaisa label */
+.audLabel {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: normal;
+  color: #3a2a10;
+  background: var(--pill);
+  border-radius: 6px;
+}
+
+.audName {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  line-height: 1.12;
+  color: #111;
+  margin: 0 0 10px;
+}
+
+.audText {
+  margin: 0 0 22px;
+  font-size: clamp(0.92rem, 1.2vw, 1rem);
+  line-height: 1.65;
+  color: #444;
+}
+
+/* button hamesha card ke neeche (same .btn theme) */
+.audBtn {
+  margin-top: auto;
 }
 
 /* =========================================================
@@ -782,6 +947,7 @@
   .metaItem,
   .pastCard,
   .pastImg,
+  .audCard,
   .whatsapp {
     transition: none;
   }
@@ -902,8 +1068,9 @@
     opacity: 0.35;
   }
 
+  /* sponsors (compact) */
   .sponsors {
-    padding: 56px 0 28px;
+    padding: 44px 0 26px;
   }
 
   .sponsorsContainer {
@@ -911,17 +1078,31 @@
   }
 
   .sponsorsHead {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
 
   /* tablet logo size */
   .logoItem {
-    width: clamp(150px, 26vw, 220px);
-    height: clamp(64px, 10vw, 90px);
+    width: clamp(120px, 20vw, 170px);
+    height: clamp(48px, 7.5vw, 66px);
+    margin: 0 clamp(14px, 3vw, 30px);
   }
 
-  .marqueeTrack {
-    animation-duration: 32s;
+  .sponsors .marqueeTrack {
+    animation-duration: 24s;
+  }
+
+  /* audience (tablet) */
+  .audience {
+    padding: 56px 20px 60px;
+  }
+
+  .audHead {
+    margin-bottom: 30px;
+  }
+
+  .audGrid {
+    gap: 20px;
   }
 
   /* as seen in */
@@ -968,6 +1149,20 @@
   }
 }
 
+/* ---------- Audience: single column ---------- */
+@media (max-width: 640px) {
+  .audGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .audCard:hover {
+    transform: none;
+  }
+}
+
 /* ---------- Small mobile ---------- */
 @media (max-width: 480px) {
   .btn {
@@ -987,6 +1182,16 @@
 
   .eyebrow span {
     width: 26px;
+  }
+
+  .eyebrowSm {
+    gap: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+  }
+
+  .eyebrowSm span {
+    width: 20px;
   }
 
   .dateBadge {
@@ -1046,24 +1251,46 @@
     font-size: 1.5rem;
   }
 
-  /* sponsors */
+  /* sponsors (phone, compact) */
   .sponsors {
-    padding: 44px 0 22px;
+    padding: 38px 0 22px;
   }
 
   .sponsorsContainer {
     padding: 0 16px;
   }
 
-  /* logos (phone) */
-  .logoItem {
-    width: 140px;
-    height: 70px;
-    margin: 0 16px;
+  .sponsorsTitle {
+    font-size: 1.55rem;
   }
 
-  .marqueeTrack {
-    animation-duration: 28s;
+  /* logos (phone) */
+  .logoItem {
+    width: 120px;
+    height: 54px;
+    margin: 0 14px;
+  }
+
+  .sponsors .marqueeTrack {
+    animation-duration: 24s;
+  }
+
+  /* audience (phone) */
+  .audience {
+    padding: 44px 16px 48px;
+  }
+
+  .audHead {
+    margin-bottom: 24px;
+  }
+
+  .audBody {
+    padding: 20px 18px 24px;
+  }
+
+  .audBtn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* as seen in (phone) */

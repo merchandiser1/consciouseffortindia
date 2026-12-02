@@ -23,19 +23,22 @@ const jost = Jost({
 
 const BRAND_TITLE = "Saahra";
 const LOGO_ALT = "#ConsciousEffort India";
-const LOGO_SRC = "/logo.png"; // file: public/logo.png
+const LOGO_SRC = "/saahralogo.png"; // file: public/saahralogo.png
 const LOGO_URL =
   "https://www.saahra.com/pages/conscious-effort-design-show-and-conclave";
 
 // Login + dashboard live inside the "consciousmain" folder
 const LOGIN_HREF = "/consciousmain/login";
 const DASHBOARD_HREF = "/consciousmain/dashboard";
-const ABOUT_HREF = "/consciousmain/about";
-const APPLY_HREF = "/consciousmain/upcoming"; // "Apply for the Event" => application form
+const ABOUT_HREF = "/consciousmain/about"; // Who Are We?
+const APPLY_HREF = "/consciousmain/upcoming"; // Designers Application (application form)
 const UPCOMING_HREF = "/consciousmain/upcomingpage"; // Upcoming Events page
 const PREVIOUS_HREF = "/consciousmain/previouspage"; // Previous Events page
+const SHOPPERS_HREF = "/consciousmain/shoppers"; // Shopper's Corner (apna sahi route yahan daalo)
+const SPONSORSHIPS_HREF = "/consciousmain/sponsorships"; // Sponsorships (apna sahi route yahan daalo)
+const PRESS_HREF = "/consciousmain/press"; // Press (apna sahi route yahan daalo)
 
-// ✏️ UPCOMING EVENT DETAILS — yahan se edit karo
+// UPCOMING EVENT DETAILS - yahan se edit karo
 const EVENT = {
   city: "Hyderabad",
   name: "#ConsciousEffort India",
@@ -133,6 +136,26 @@ function Chevron({ className = "" }) {
   );
 }
 
+function LockIcon() {
+  return (
+    <svg
+      className="rm-modal__icon"
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="4.5" y="10.5" width="15" height="10" rx="1.5" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+    </svg>
+  );
+}
+
 export default function Nav() {
   const pathname = usePathname();
   const router = useRouter();
@@ -160,6 +183,9 @@ export default function Nav() {
   const applyActive =
     pathname === APPLY_HREF || pathname.startsWith(APPLY_HREF + "/");
   const aboutActive = pathname.startsWith(ABOUT_HREF);
+  const shoppersActive = pathname.startsWith(SHOPPERS_HREF);
+  const sponsorsActive = pathname.startsWith(SPONSORSHIPS_HREF);
+  const pressActive = pathname.startsWith(PRESS_HREF);
   const dashActive = pathname.startsWith(DASHBOARD_HREF);
 
   // Smooth scrolling for the whole site
@@ -216,6 +242,7 @@ export default function Nav() {
     };
   }, [primary, refreshAuth]);
 
+  // Dashboard link: login nahi hai to "Please login first" popup dikhega
   const onProtectedClick = async (e) => {
     close();
     closeMenu();
@@ -296,7 +323,8 @@ export default function Nav() {
         setLoginPrompt(false);
       }
     };
-    const onResize = () => window.innerWidth > 991 && close();
+    // desktop breakpoint ab 1180px se upar (CSS ke saath match)
+    const onResize = () => window.innerWidth > 1180 && close();
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -356,7 +384,16 @@ export default function Nav() {
               Home
             </Link>
 
-            {/* Apply for Exhibition dropdown */}
+            <Link
+              href={ABOUT_HREF}
+              onClick={closeMenu}
+              className={`rm-nav__link ${aboutActive ? "is-active" : ""}`}
+              aria-current={aboutActive ? "page" : undefined}
+            >
+              Who Are We?
+            </Link>
+
+            {/* Designers Application dropdown */}
             <div className="rm-dd" {...ddProps("apply")}>
               <button
                 type="button"
@@ -367,7 +404,7 @@ export default function Nav() {
                 aria-expanded={menu === "apply"}
                 onClick={() => setMenu("apply")}
               >
-                Apply for Exhibition
+                Designers Application
                 <Chevron className={menu === "apply" ? "is-flipped" : ""} />
               </button>
 
@@ -385,18 +422,29 @@ export default function Nav() {
                     <li>{EVENT.categories}</li>
                   </ul>
 
-                  <Link
-                    href={APPLY_HREF}
-                    className="rm-event__btn"
-                    onClick={closeMenu}
-                  >
-                    Apply for the Event
-                  </Link>
+                  <div className="rm-event__actions">
+                    <Link
+                      href={APPLY_HREF}
+                      className="rm-event__btn"
+                      onClick={closeMenu}
+                    >
+                      Apply for the Event
+                    </Link>
+
+                    {/* Dashboard link: login nahi hai to popup aayega */}
+                    <Link
+                      href={DASHBOARD_HREF}
+                      className="rm-event__btn rm-event__btn--ghost"
+                      onClick={onProtectedClick}
+                    >
+                      Go to Dashboard
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Events dropdown */}
+            {/* Our Events dropdown */}
             <div className="rm-dd" {...ddProps("events")}>
               <button
                 type="button"
@@ -407,7 +455,7 @@ export default function Nav() {
                 aria-expanded={menu === "events"}
                 onClick={() => setMenu("events")}
               >
-                Events
+                Our Events
                 <Chevron className={menu === "events" ? "is-flipped" : ""} />
               </button>
 
@@ -443,35 +491,55 @@ export default function Nav() {
             </div>
 
             <Link
-              href={ABOUT_HREF}
+              href={SHOPPERS_HREF}
               onClick={closeMenu}
-              className={`rm-nav__link ${aboutActive ? "is-active" : ""}`}
-              aria-current={aboutActive ? "page" : undefined}
+              className={`rm-nav__link ${shoppersActive ? "is-active" : ""}`}
+              aria-current={shoppersActive ? "page" : undefined}
             >
-              About
+              Shopper&rsquo;s Corner
             </Link>
 
             <Link
-              href={DASHBOARD_HREF}
-              onClick={onProtectedClick}
-              className={`rm-nav__link ${dashActive ? "is-active" : ""}`}
-              aria-current={dashActive ? "page" : undefined}
+              href={SPONSORSHIPS_HREF}
+              onClick={closeMenu}
+              className={`rm-nav__link ${sponsorsActive ? "is-active" : ""}`}
+              aria-current={sponsorsActive ? "page" : undefined}
             >
-              Dashboard
+              Sponsorships
+            </Link>
+
+            <Link
+              href={PRESS_HREF}
+              onClick={closeMenu}
+              className={`rm-nav__link ${pressActive ? "is-active" : ""}`}
+              aria-current={pressActive ? "page" : undefined}
+            >
+              Press
             </Link>
 
             {authed ? (
-              <button
-                type="button"
-                className="rm-nav__login"
-                onClick={handleLogout}
-                disabled={loggingOut}
-              >
-                <span>Logout</span>
-              </button>
+              <>
+                <Link
+                  href={DASHBOARD_HREF}
+                  onClick={onProtectedClick}
+                  className={`rm-nav__link ${dashActive ? "is-active" : ""}`}
+                  aria-current={dashActive ? "page" : undefined}
+                >
+                  Dashboard
+                </Link>
+
+                <button
+                  type="button"
+                  className="rm-nav__login"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                >
+                  <span>Logout</span>
+                </button>
+              </>
             ) : (
               <Link href={LOGIN_HREF} className="rm-nav__login">
-                <span>Login</span>
+                <span>Dashboard Login</span>
               </Link>
             )}
           </div>
@@ -532,7 +600,17 @@ export default function Nav() {
             <Arrow />
           </Link>
 
-          {/* Apply for Exhibition (accordion) */}
+          <Link
+            href={ABOUT_HREF}
+            className={`rm-drawer__link ${aboutActive ? "is-active" : ""}`}
+            tabIndex={open ? 0 : -1}
+            onClick={close}
+          >
+            <span>Who Are We?</span>
+            <Arrow />
+          </Link>
+
+          {/* Designers Application (accordion) */}
           <button
             type="button"
             className={`rm-drawer__link rm-drawer__acc ${
@@ -542,7 +620,7 @@ export default function Nav() {
             aria-expanded={acc === "apply"}
             onClick={() => setAcc((c) => (c === "apply" ? "" : "apply"))}
           >
-            <span>Apply for Exhibition</span>
+            <span>Designers Application</span>
             <Chevron className={acc === "apply" ? "is-flipped" : ""} />
           </button>
           <div className={`rm-acc ${acc === "apply" ? "is-open" : ""}`}>
@@ -556,19 +634,32 @@ export default function Nav() {
                   <li>{EVENT.venue}</li>
                   <li>{EVENT.categories}</li>
                 </ul>
-                <Link
-                  href={APPLY_HREF}
-                  className="rm-event__btn"
-                  tabIndex={open && acc === "apply" ? 0 : -1}
-                  onClick={close}
-                >
-                  Apply for the Event
-                </Link>
+
+                <div className="rm-event__actions">
+                  <Link
+                    href={APPLY_HREF}
+                    className="rm-event__btn"
+                    tabIndex={open && acc === "apply" ? 0 : -1}
+                    onClick={close}
+                  >
+                    Apply for the Event
+                  </Link>
+
+                  {/* Dashboard link: login nahi hai to popup aayega */}
+                  <Link
+                    href={DASHBOARD_HREF}
+                    className="rm-event__btn rm-event__btn--ghost"
+                    tabIndex={open && acc === "apply" ? 0 : -1}
+                    onClick={onProtectedClick}
+                  >
+                    Go to Dashboard
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Events (accordion) */}
+          {/* Our Events (accordion) */}
           <button
             type="button"
             className={`rm-drawer__link rm-drawer__acc ${
@@ -578,7 +669,7 @@ export default function Nav() {
             aria-expanded={acc === "events"}
             onClick={() => setAcc((c) => (c === "events" ? "" : "events"))}
           >
-            <span>Events</span>
+            <span>Our Events</span>
             <Chevron className={acc === "events" ? "is-flipped" : ""} />
           </button>
           <div className={`rm-acc ${acc === "events" ? "is-open" : ""}`}>
@@ -606,24 +697,47 @@ export default function Nav() {
           </div>
 
           <Link
-            href={ABOUT_HREF}
-            className={`rm-drawer__link ${aboutActive ? "is-active" : ""}`}
+            href={SHOPPERS_HREF}
+            className={`rm-drawer__link ${shoppersActive ? "is-active" : ""}`}
             tabIndex={open ? 0 : -1}
             onClick={close}
           >
-            <span>About</span>
+            <span>Shopper&rsquo;s Corner</span>
             <Arrow />
           </Link>
 
           <Link
-            href={DASHBOARD_HREF}
-            className={`rm-drawer__link ${dashActive ? "is-active" : ""}`}
+            href={SPONSORSHIPS_HREF}
+            className={`rm-drawer__link ${sponsorsActive ? "is-active" : ""}`}
             tabIndex={open ? 0 : -1}
-            onClick={onProtectedClick}
+            onClick={close}
           >
-            <span>Dashboard</span>
+            <span>Sponsorships</span>
             <Arrow />
           </Link>
+
+          <Link
+            href={PRESS_HREF}
+            className={`rm-drawer__link ${pressActive ? "is-active" : ""}`}
+            tabIndex={open ? 0 : -1}
+            onClick={close}
+          >
+            <span>Press</span>
+            <Arrow />
+          </Link>
+
+          {/* Dashboard link sirf login ke baad dikhega */}
+          {authed && (
+            <Link
+              href={DASHBOARD_HREF}
+              className={`rm-drawer__link ${dashActive ? "is-active" : ""}`}
+              tabIndex={open ? 0 : -1}
+              onClick={onProtectedClick}
+            >
+              <span>Dashboard</span>
+              <Arrow />
+            </Link>
+          )}
         </div>
 
         <div className="rm-drawer__bottom">
@@ -644,14 +758,14 @@ export default function Nav() {
               tabIndex={open ? 0 : -1}
               onClick={close}
             >
-              Login
+              Dashboard Login
             </Link>
           )}
-          <p className="rm-drawer__copy">© 2026 {BRAND_TITLE}</p>
+          <p className="rm-drawer__copy">&copy; 2026 {BRAND_TITLE}</p>
         </div>
       </aside>
 
-      {/* "Please login" popup */}
+      {/* "Please login first" popup */}
       {loginPrompt && (
         <div className="rm-modal-overlay" onClick={() => setLoginPrompt(false)}>
           <div
@@ -670,12 +784,19 @@ export default function Nav() {
               <span />
               <span />
             </button>
+
+            <span className="rm-modal__badge">
+              <LockIcon />
+            </span>
+
             <h3 id="rm-modal-title" className="rm-modal__title">
-              Please login
+              Please login first
             </h3>
             <p className="rm-modal__text">
-              You need to be logged in to open your dashboard.
+              You need to login first to open your dashboard and see your
+              applications.
             </p>
+
             <Link
               href={LOGIN_HREF}
               className="rm-modal__btn"
@@ -683,6 +804,14 @@ export default function Nav() {
             >
               Login
             </Link>
+
+            <button
+              type="button"
+              className="rm-modal__later"
+              onClick={() => setLoginPrompt(false)}
+            >
+              Maybe later
+            </button>
           </div>
         </div>
       )}
